@@ -1131,12 +1131,39 @@
 
 - name: Enable the pcscd Service - Enable service pcscd
   block:
-  - name: Enable the pcscd Service - Enable Service pcscd
-    ansible.builtin.systemd:
-      name: pcscd
-      enabled: true
-      state: started
-      masked: false
+  - name: Enable the pcscd Service - Configure installed pcscd units
+    block:
+    - name: Enable the pcscd Service - Find pcscd socket unit
+      ansible.builtin.find:
+        paths:
+        - /etc/systemd/system
+        - /run/systemd/system
+        - /usr/lib/systemd/system
+        - /lib/systemd/system
+        - /usr/local/lib/systemd/system
+        patterns: pcscd.socket
+        file_type: any
+      register: pcscd_socket_unit
+      check_mode: false
+    - name: Enable the pcscd Service - Unmask socket-activated pcscd service
+      ansible.builtin.systemd:
+        name: pcscd.service
+        masked: false
+      when: pcscd_socket_unit.matched > 0
+    - name: Enable the pcscd Service - Enable pcscd socket
+      ansible.builtin.systemd:
+        name: pcscd.socket
+        enabled: true
+        state: started
+        masked: false
+      when: pcscd_socket_unit.matched > 0
+    - name: Enable the pcscd Service - Enable pcscd service without socket activation
+      ansible.builtin.systemd:
+        name: pcscd.service
+        enabled: true
+        state: started
+        masked: false
+      when: pcscd_socket_unit.matched == 0
     when:
     - '"pcsc-lite" in ansible_facts.packages'
   tags:
