@@ -15663,7 +15663,7 @@
   - item.value[2]|int >= 1000
   - item.value[2]|int != 65534
   - item.value[2]|int < 61184 or item.value[2]|int > 65519
-  - not item.value[4] | regex_search('^\/\w*\/\w{1,}')
+  - item.value[4] | length == 0
   tags:
   - CCE-88964-2
   - DISA-STIG-RHEL-09-411060
