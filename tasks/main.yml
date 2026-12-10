@@ -3276,8 +3276,7 @@
   - no_reboot_needed
   - restrict_strategy
   when:
-  - DISA_STIG_RHEL_09_215105 | bool
-  - DISA_STIG_RHEL_09_672030 | bool
+  - (DISA_STIG_RHEL_09_215105 | bool) or (DISA_STIG_RHEL_09_672030 | bool)
   - configure_crypto_policy | bool
   - high_severity | bool
   - low_complexity | bool
@@ -3312,8 +3311,7 @@
   - no_reboot_needed
   - restrict_strategy
   when:
-  - DISA_STIG_RHEL_09_215105 | bool
-  - DISA_STIG_RHEL_09_672030 | bool
+  - (DISA_STIG_RHEL_09_215105 | bool) or (DISA_STIG_RHEL_09_672030 | bool)
   - configure_crypto_policy | bool
   - high_severity | bool
   - low_complexity | bool
@@ -3348,8 +3346,7 @@
   - no_reboot_needed
   - restrict_strategy
   when:
-  - DISA_STIG_RHEL_09_215105 | bool
-  - DISA_STIG_RHEL_09_672030 | bool
+  - (DISA_STIG_RHEL_09_215105 | bool) or (DISA_STIG_RHEL_09_672030 | bool)
   - configure_crypto_policy | bool
   - high_severity | bool
   - low_complexity | bool
@@ -3384,8 +3381,7 @@
   - no_reboot_needed
   - restrict_strategy
   when:
-  - DISA_STIG_RHEL_09_215105 | bool
-  - DISA_STIG_RHEL_09_672030 | bool
+  - (DISA_STIG_RHEL_09_215105 | bool) or (DISA_STIG_RHEL_09_672030 | bool)
   - configure_crypto_policy | bool
   - high_severity | bool
   - low_complexity | bool
@@ -3397,8 +3393,7 @@
   ansible.builtin.command: /usr/bin/update-crypto-policies --set {{ var_system_crypto_policy }}
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_215105 | bool
-  - DISA_STIG_RHEL_09_672030 | bool
+  - (DISA_STIG_RHEL_09_215105 | bool) or (DISA_STIG_RHEL_09_672030 | bool)
   - configure_crypto_policy | bool
   - high_severity | bool
   - low_complexity | bool
@@ -3837,8 +3832,7 @@
     mode: 420
   register: result_ini
   when:
-  - DISA_STIG_RHEL_09_271095 | bool
-  - DISA_STIG_RHEL_09_271100 | bool
+  - (DISA_STIG_RHEL_09_271095 | bool) or (DISA_STIG_RHEL_09_271100 | bool)
   - dconf_gnome_disable_restart_shutdown | bool
   - high_severity | bool
   - low_complexity | bool
@@ -3869,8 +3863,7 @@
     mode: 420
   register: result_lineinfile
   when:
-  - DISA_STIG_RHEL_09_271095 | bool
-  - DISA_STIG_RHEL_09_271100 | bool
+  - (DISA_STIG_RHEL_09_271095 | bool) or (DISA_STIG_RHEL_09_271100 | bool)
   - dconf_gnome_disable_restart_shutdown | bool
   - high_severity | bool
   - low_complexity | bool
@@ -3896,8 +3889,7 @@
   ansible.builtin.command: dconf update
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271095 | bool
-  - DISA_STIG_RHEL_09_271100 | bool
+  - (DISA_STIG_RHEL_09_271095 | bool) or (DISA_STIG_RHEL_09_271100 | bool)
   - dconf_gnome_disable_restart_shutdown | bool
   - high_severity | bool
   - low_complexity | bool
@@ -4017,8 +4009,7 @@
     contains: ^\s*removal-action
   register: dconf_gnome_lock_screen_on_smartcard_removal_config_files
   when:
-  - DISA_STIG_RHEL_09_271045 | bool
-  - DISA_STIG_RHEL_09_271050 | bool
+  - (DISA_STIG_RHEL_09_271045 | bool) or (DISA_STIG_RHEL_09_271050 | bool)
   - dconf_gnome_lock_screen_on_smartcard_removal | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4046,8 +4037,7 @@
     create: true
     mode: 420
   when:
-  - DISA_STIG_RHEL_09_271045 | bool
-  - DISA_STIG_RHEL_09_271050 | bool
+  - (DISA_STIG_RHEL_09_271045 | bool) or (DISA_STIG_RHEL_09_271050 | bool)
   - dconf_gnome_lock_screen_on_smartcard_removal | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4079,8 +4069,7 @@
     mode: 420
   with_items: '{{ dconf_gnome_lock_screen_on_smartcard_removal_config_files.files }}'
   when:
-  - DISA_STIG_RHEL_09_271045 | bool
-  - DISA_STIG_RHEL_09_271050 | bool
+  - (DISA_STIG_RHEL_09_271045 | bool) or (DISA_STIG_RHEL_09_271050 | bool)
   - dconf_gnome_lock_screen_on_smartcard_removal | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4108,8 +4097,7 @@
     contains: ^\s*removal-action
   register: dconf_gnome_lock_screen_on_smartcard_removal_lock_files
   when:
-  - DISA_STIG_RHEL_09_271045 | bool
-  - DISA_STIG_RHEL_09_271050 | bool
+  - (DISA_STIG_RHEL_09_271045 | bool) or (DISA_STIG_RHEL_09_271050 | bool)
   - dconf_gnome_lock_screen_on_smartcard_removal | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4136,8 +4124,7 @@
     create: true
     mode: 420
   when:
-  - DISA_STIG_RHEL_09_271045 | bool
-  - DISA_STIG_RHEL_09_271050 | bool
+  - (DISA_STIG_RHEL_09_271045 | bool) or (DISA_STIG_RHEL_09_271050 | bool)
   - dconf_gnome_lock_screen_on_smartcard_removal | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4167,8 +4154,7 @@
     mode: 420
   with_items: '{{ dconf_gnome_lock_screen_on_smartcard_removal_lock_files.files }}'
   when:
-  - DISA_STIG_RHEL_09_271045 | bool
-  - DISA_STIG_RHEL_09_271050 | bool
+  - (DISA_STIG_RHEL_09_271045 | bool) or (DISA_STIG_RHEL_09_271050 | bool)
   - dconf_gnome_lock_screen_on_smartcard_removal | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4193,8 +4179,7 @@
   ansible.builtin.command: dconf update
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271045 | bool
-  - DISA_STIG_RHEL_09_271050 | bool
+  - (DISA_STIG_RHEL_09_271045 | bool) or (DISA_STIG_RHEL_09_271050 | bool)
   - dconf_gnome_lock_screen_on_smartcard_removal | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4258,8 +4243,7 @@
     no_extra_spaces: true
   register: result_ini
   when:
-  - DISA_STIG_RHEL_09_271020 | bool
-  - DISA_STIG_RHEL_09_271025 | bool
+  - (DISA_STIG_RHEL_09_271020 | bool) or (DISA_STIG_RHEL_09_271025 | bool)
   - dconf_gnome_disable_automount_open | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4295,8 +4279,7 @@
     create: true
   register: result_lineinfile
   when:
-  - DISA_STIG_RHEL_09_271020 | bool
-  - DISA_STIG_RHEL_09_271025 | bool
+  - (DISA_STIG_RHEL_09_271020 | bool) or (DISA_STIG_RHEL_09_271025 | bool)
   - dconf_gnome_disable_automount_open | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4327,8 +4310,7 @@
   ansible.builtin.command: dconf update
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271020 | bool
-  - DISA_STIG_RHEL_09_271025 | bool
+  - (DISA_STIG_RHEL_09_271020 | bool) or (DISA_STIG_RHEL_09_271025 | bool)
   - dconf_gnome_disable_automount_open | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4367,8 +4349,7 @@
     no_extra_spaces: true
   register: result_ini
   when:
-  - DISA_STIG_RHEL_09_271030 | bool
-  - DISA_STIG_RHEL_09_271035 | bool
+  - (DISA_STIG_RHEL_09_271030 | bool) or (DISA_STIG_RHEL_09_271035 | bool)
   - dconf_gnome_disable_autorun | bool
   - low_complexity | bool
   - low_severity | bool
@@ -4401,8 +4382,7 @@
     create: true
   register: result_lineinfile
   when:
-  - DISA_STIG_RHEL_09_271030 | bool
-  - DISA_STIG_RHEL_09_271035 | bool
+  - (DISA_STIG_RHEL_09_271030 | bool) or (DISA_STIG_RHEL_09_271035 | bool)
   - dconf_gnome_disable_autorun | bool
   - low_complexity | bool
   - low_severity | bool
@@ -4430,8 +4410,7 @@
   ansible.builtin.command: dconf update
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271030 | bool
-  - DISA_STIG_RHEL_09_271035 | bool
+  - (DISA_STIG_RHEL_09_271030 | bool) or (DISA_STIG_RHEL_09_271035 | bool)
   - dconf_gnome_disable_autorun | bool
   - low_complexity | bool
   - low_severity | bool
@@ -4596,8 +4575,7 @@
     no_extra_spaces: true
     mode: 420
   when:
-  - DISA_STIG_RHEL_09_271055 | bool
-  - DISA_STIG_RHEL_09_271060 | bool
+  - (DISA_STIG_RHEL_09_271055 | bool) or (DISA_STIG_RHEL_09_271060 | bool)
   - dconf_gnome_screensaver_lock_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4631,8 +4609,7 @@
     create: true
     mode: 420
   when:
-  - DISA_STIG_RHEL_09_271055 | bool
-  - DISA_STIG_RHEL_09_271060 | bool
+  - (DISA_STIG_RHEL_09_271055 | bool) or (DISA_STIG_RHEL_09_271060 | bool)
   - dconf_gnome_screensaver_lock_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4668,8 +4645,7 @@
     no_extra_spaces: true
     mode: 420
   when:
-  - DISA_STIG_RHEL_09_271055 | bool
-  - DISA_STIG_RHEL_09_271060 | bool
+  - (DISA_STIG_RHEL_09_271055 | bool) or (DISA_STIG_RHEL_09_271060 | bool)
   - dconf_gnome_screensaver_lock_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4703,8 +4679,7 @@
     create: true
     mode: 420
   when:
-  - DISA_STIG_RHEL_09_271055 | bool
-  - DISA_STIG_RHEL_09_271060 | bool
+  - (DISA_STIG_RHEL_09_271055 | bool) or (DISA_STIG_RHEL_09_271060 | bool)
   - dconf_gnome_screensaver_lock_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4734,8 +4709,7 @@
   ansible.builtin.command: gsettings get org.gnome.desktop.lockdown disable-lock-screen
   register: cmd_out
   when:
-  - DISA_STIG_RHEL_09_271055 | bool
-  - DISA_STIG_RHEL_09_271060 | bool
+  - (DISA_STIG_RHEL_09_271055 | bool) or (DISA_STIG_RHEL_09_271060 | bool)
   - dconf_gnome_screensaver_lock_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4765,8 +4739,7 @@
   ansible.builtin.command: gsettings set org.gnome.desktop.lockdown disable-lock-screen false
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271055 | bool
-  - DISA_STIG_RHEL_09_271060 | bool
+  - (DISA_STIG_RHEL_09_271055 | bool) or (DISA_STIG_RHEL_09_271060 | bool)
   - dconf_gnome_screensaver_lock_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4796,8 +4769,7 @@
   ansible.builtin.command: dconf update
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271055 | bool
-  - DISA_STIG_RHEL_09_271060 | bool
+  - (DISA_STIG_RHEL_09_271055 | bool) or (DISA_STIG_RHEL_09_271060 | bool)
   - dconf_gnome_screensaver_lock_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -4827,8 +4799,7 @@
   ansible.builtin.command: dconf update
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271055 | bool
-  - DISA_STIG_RHEL_09_271060 | bool
+  - (DISA_STIG_RHEL_09_271055 | bool) or (DISA_STIG_RHEL_09_271060 | bool)
   - dconf_gnome_screensaver_lock_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -5079,8 +5050,7 @@
     mode: 420
   register: result_ini
   when:
-  - DISA_STIG_RHEL_09_271105 | bool
-  - DISA_STIG_RHEL_09_271110 | bool
+  - (DISA_STIG_RHEL_09_271105 | bool) or (DISA_STIG_RHEL_09_271110 | bool)
   - dconf_gnome_disable_ctrlaltdel_reboot | bool
   - high_severity | bool
   - low_complexity | bool
@@ -5111,8 +5081,7 @@
     mode: 420
   register: result_lineinfile
   when:
-  - DISA_STIG_RHEL_09_271105 | bool
-  - DISA_STIG_RHEL_09_271110 | bool
+  - (DISA_STIG_RHEL_09_271105 | bool) or (DISA_STIG_RHEL_09_271110 | bool)
   - dconf_gnome_disable_ctrlaltdel_reboot | bool
   - high_severity | bool
   - low_complexity | bool
@@ -5138,8 +5107,7 @@
   ansible.builtin.command: dconf update
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271105 | bool
-  - DISA_STIG_RHEL_09_271110 | bool
+  - (DISA_STIG_RHEL_09_271105 | bool) or (DISA_STIG_RHEL_09_271110 | bool)
   - dconf_gnome_disable_ctrlaltdel_reboot | bool
   - high_severity | bool
   - low_complexity | bool
@@ -6560,8 +6528,7 @@
     mode: 420
   register: result_ini
   when:
-  - DISA_STIG_RHEL_09_271010 | bool
-  - DISA_STIG_RHEL_09_271015 | bool
+  - (DISA_STIG_RHEL_09_271010 | bool) or (DISA_STIG_RHEL_09_271015 | bool)
   - dconf_gnome_banner_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -6593,8 +6560,7 @@
     mode: 420
   register: result_lineinfile
   when:
-  - DISA_STIG_RHEL_09_271010 | bool
-  - DISA_STIG_RHEL_09_271015 | bool
+  - (DISA_STIG_RHEL_09_271010 | bool) or (DISA_STIG_RHEL_09_271015 | bool)
   - dconf_gnome_banner_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
@@ -6621,8 +6587,7 @@
   ansible.builtin.command: dconf update
   changed_when: true
   when:
-  - DISA_STIG_RHEL_09_271010 | bool
-  - DISA_STIG_RHEL_09_271015 | bool
+  - (DISA_STIG_RHEL_09_271010 | bool) or (DISA_STIG_RHEL_09_271015 | bool)
   - dconf_gnome_banner_enabled | bool
   - low_complexity | bool
   - medium_disruption | bool
