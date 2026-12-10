@@ -48056,7 +48056,7 @@
 - name: Audit Any Script or Executable Called by Cron as Root or by Any Privileged User - Update /etc/audit/rules.d/cron_exec.rules
     to audit cron execution
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/rules.d/cron_exec.rules
     line: '{{  item.rule  }}'
@@ -48089,7 +48089,7 @@
 - name: Audit Any Script or Executable Called by Cron as Root or by Any Privileged User - Update /etc/audit/audit.rules to
     audit cron execution
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/audit.rules
     line: '{{  item.rule  }}'
@@ -48565,7 +48565,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b32 -F path=/etc/sudoers -F perm=wa -F key=actions
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -48702,7 +48702,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b64 -F path=/etc/sudoers -F perm=wa -F key=actions
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -48759,7 +48759,7 @@
     line: -a always,exit -F arch=b32 -F path=/etc/sudoers -F perm=wa -F key=actions
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -48816,7 +48816,7 @@
     line: -a always,exit -F arch=b64 -F path=/etc/sudoers -F perm=wa -F key=actions
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -48954,7 +48954,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b32 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -49092,7 +49092,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -49149,7 +49149,7 @@
     line: -a always,exit -F arch=b32 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -49206,7 +49206,7 @@
     line: -a always,exit -F arch=b64 -F dir=/etc/sudoers.d/ -F perm=wa -F key=actions
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -49273,7 +49273,7 @@
 
 - name: Update /etc/audit/rules.d/privileged.rules to audit privileged functions
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/rules.d/privileged.rules
     line: '{{  item.rule  }}'
@@ -49314,7 +49314,7 @@
 
 - name: Update /etc/audit/audit.rules to audit privileged functions
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/audit.rules
     line: '{{  item.rule  }}'
@@ -49795,7 +49795,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b32 -F path=/etc/group -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -49992,7 +49992,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b64 -F path=/etc/group -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -50073,7 +50073,7 @@
     line: -a always,exit -F arch=b32 -F path=/etc/group -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -50154,7 +50154,7 @@
     line: -a always,exit -F arch=b64 -F path=/etc/group -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -50351,7 +50351,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b32 -F path=/etc/gshadow -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -50548,7 +50548,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b64 -F path=/etc/gshadow -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -50629,7 +50629,7 @@
     line: -a always,exit -F arch=b32 -F path=/etc/gshadow -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -50710,7 +50710,7 @@
     line: -a always,exit -F arch=b64 -F path=/etc/gshadow -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -50909,7 +50909,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b32 -F path=/etc/security/opasswd -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -51108,7 +51108,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -51190,7 +51190,7 @@
     line: -a always,exit -F arch=b32 -F path=/etc/security/opasswd -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -51272,7 +51272,7 @@
     line: -a always,exit -F arch=b64 -F path=/etc/security/opasswd -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -51469,7 +51469,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b32 -F path=/etc/passwd -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -51666,7 +51666,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -51747,7 +51747,7 @@
     line: -a always,exit -F arch=b32 -F path=/etc/passwd -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -51828,7 +51828,7 @@
     line: -a always,exit -F arch=b64 -F path=/etc/passwd -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -52025,7 +52025,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b32 -F path=/etc/shadow -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -52222,7 +52222,7 @@
   ansible.builtin.lineinfile:
     path: '{{ all_files[0] }}'
     line: -a always,exit -F arch=b64 -F path=/etc/shadow -F perm=wa -F key=audit_rules_usergroup_modification
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -52303,7 +52303,7 @@
     line: -a always,exit -F arch=b32 -F path=/etc/shadow -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -52384,7 +52384,7 @@
     line: -a always,exit -F arch=b64 -F path=/etc/shadow -F perm=wa -F key=audit_rules_usergroup_modification
     state: present
     dest: /etc/audit/audit.rules
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     create: true
     mode: '0600'
@@ -53248,7 +53248,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53290,7 +53290,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53382,7 +53382,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53424,7 +53424,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53553,7 +53553,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53596,7 +53596,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53689,7 +53689,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53732,7 +53732,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53859,7 +53859,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53901,7 +53901,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -53992,7 +53992,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54034,7 +54034,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54160,7 +54160,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54202,7 +54202,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54293,7 +54293,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54335,7 +54335,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54462,7 +54462,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54505,7 +54505,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54597,7 +54597,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54640,7 +54640,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54767,7 +54767,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54810,7 +54810,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54902,7 +54902,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -54945,7 +54945,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55074,7 +55074,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55119,7 +55119,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55182,7 +55182,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55227,7 +55227,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55321,7 +55321,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55366,7 +55366,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55429,7 +55429,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55474,7 +55474,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55603,7 +55603,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55648,7 +55648,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55711,7 +55711,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55756,7 +55756,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55850,7 +55850,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55895,7 +55895,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -55958,7 +55958,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56003,7 +56003,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56131,7 +56131,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56174,7 +56174,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56267,7 +56267,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56310,7 +56310,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56440,7 +56440,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56485,7 +56485,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56548,7 +56548,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56593,7 +56593,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56687,7 +56687,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56732,7 +56732,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56795,7 +56795,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56840,7 +56840,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -56969,7 +56969,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57014,7 +57014,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57077,7 +57077,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57122,7 +57122,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57216,7 +57216,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57261,7 +57261,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57324,7 +57324,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57369,7 +57369,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57498,7 +57498,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57543,7 +57543,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57606,7 +57606,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57651,7 +57651,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57745,7 +57745,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57790,7 +57790,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57853,7 +57853,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -57898,7 +57898,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58027,7 +58027,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58072,7 +58072,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58135,7 +58135,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58180,7 +58180,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58274,7 +58274,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58319,7 +58319,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58382,7 +58382,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58427,7 +58427,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid=0 -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58516,7 +58516,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58555,7 +58555,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58660,7 +58660,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58699,7 +58699,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58778,7 +58778,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58817,7 +58817,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=perm_mod
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58897,7 +58897,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -58936,7 +58936,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/chacl -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59016,7 +59016,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59055,7 +59055,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/setfacl -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59135,7 +59135,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59174,7 +59174,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/chcon -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59260,7 +59260,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59300,7 +59300,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/semanage -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59385,7 +59385,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59425,7 +59425,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/setfiles -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59509,7 +59509,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59549,7 +59549,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/setsebool -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59672,7 +59672,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59717,7 +59717,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59811,7 +59811,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59856,7 +59856,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -59984,7 +59984,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60029,7 +60029,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60122,7 +60122,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60167,7 +60167,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60294,7 +60294,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60339,7 +60339,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60432,7 +60432,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60477,7 +60477,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60605,7 +60605,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60650,7 +60650,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60744,7 +60744,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60789,7 +60789,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60917,7 +60917,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -60962,7 +60962,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61055,7 +61055,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61100,7 +61100,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=delete
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61228,7 +61228,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61274,7 +61274,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61368,7 +61368,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61414,7 +61414,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61509,7 +61509,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61555,7 +61555,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61649,7 +61649,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61695,7 +61695,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61822,7 +61822,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61868,7 +61868,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -61961,7 +61961,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62007,7 +62007,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62101,7 +62101,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62147,7 +62147,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62240,7 +62240,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62286,7 +62286,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62413,7 +62413,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62459,7 +62459,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62553,7 +62553,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62599,7 +62599,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62694,7 +62694,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62740,7 +62740,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62834,7 +62834,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -62880,7 +62880,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63005,7 +63005,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63051,7 +63051,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63142,7 +63142,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63188,7 +63188,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63280,7 +63280,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63326,7 +63326,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63417,7 +63417,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63463,7 +63463,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63587,7 +63587,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63633,7 +63633,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63726,7 +63726,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63772,7 +63772,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63866,7 +63866,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -63912,7 +63912,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64005,7 +64005,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64051,7 +64051,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64177,7 +64177,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64223,7 +64223,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64316,7 +64316,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64362,7 +64362,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64456,7 +64456,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64502,7 +64502,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64595,7 +64595,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64641,7 +64641,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64767,7 +64767,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64811,7 +64811,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64903,7 +64903,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -64947,7 +64947,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65073,7 +65073,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65117,7 +65117,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65209,7 +65209,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65253,7 +65253,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65379,7 +65379,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65423,7 +65423,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b32 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65515,7 +65515,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65559,7 +65559,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit -F arch=b64 -S {{ syscalls | join(',') }} -F auid>=1000 -F auid!=unset -F key=modules
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -65636,7 +65636,7 @@
 
 - name: Record Attempts to Alter Logon and Logout Events - faillock - Update /etc/audit/rules.d/logins.rules to audit faillock
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/rules.d/logins.rules
     line: '{{ item.rule }}'
@@ -65678,7 +65678,7 @@
 
 - name: Record Attempts to Alter Logon and Logout Events - faillock - Update /etc/audit/audit.rules to audit faillock
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/audit.rules
     line: '{{ item.rule }}'
@@ -65791,7 +65791,7 @@
 
 - name: Record Attempts to Alter Logon and Logout Events - lastlog - Update /etc/audit/rules.d/logins.rules to audit lastlog
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/rules.d/logins.rules
     line: '{{ item.rule }}'
@@ -65833,7 +65833,7 @@
 
 - name: Record Attempts to Alter Logon and Logout Events - lastlog - Update /etc/audit/audit.rules to audit lastlog
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/audit.rules
     line: '{{ item.rule }}'
@@ -65961,7 +65961,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/init -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66000,7 +66000,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/init -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66082,7 +66082,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/poweroff -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66122,7 +66122,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/poweroff -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66203,7 +66203,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/reboot -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66242,7 +66242,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/reboot -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66324,7 +66324,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/shutdown -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66364,7 +66364,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/shutdown -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66445,7 +66445,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66484,7 +66484,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/chage -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66569,7 +66569,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/chsh -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66608,7 +66608,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/chsh -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66693,7 +66693,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/crontab -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66732,7 +66732,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/crontab -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66797,7 +66797,7 @@
 - name: Ensure auditd Collects Information on the Use of Privileged Commands - gpasswd - Update /etc/audit/rules.d/audit.rules
     to audit gpasswd
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/rules.d/audit.rules
     line: '{{ item.rule }}'
@@ -66835,7 +66835,7 @@
 - name: Ensure auditd Collects Information on the Use of Privileged Commands - gpasswd - Update /etc/audit/audit.rules to
     audit gpasswd
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/audit.rules
     line: '{{ item.rule }}'
@@ -66953,7 +66953,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -66992,7 +66992,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/kmod -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67080,7 +67080,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/mount -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67119,7 +67119,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/mount -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67203,7 +67203,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/newgrp -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67242,7 +67242,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/newgrp -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67328,7 +67328,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/pam_timestamp_check -F perm=x -F auid>=1000 -F auid!=unset
         -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67368,7 +67368,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/pam_timestamp_check -F perm=x -F auid>=1000 -F auid!=unset
         -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67433,7 +67433,7 @@
 - name: Ensure auditd Collects Information on the Use of Privileged Commands - passwd - Update /etc/audit/rules.d/audit.rules
     to audit passwd
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/rules.d/audit.rules
     line: '{{ item.rule }}'
@@ -67471,7 +67471,7 @@
 - name: Ensure auditd Collects Information on the Use of Privileged Commands - passwd - Update /etc/audit/audit.rules to audit
     passwd
   ansible.builtin.lineinfile:
-    insertbefore: ^\s*-e\s+2\s*$
+    insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
     firstmatch: true
     path: /etc/audit/audit.rules
     line: '{{ item.rule }}'
@@ -67590,7 +67590,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/postdrop -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67630,7 +67630,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/postdrop -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67715,7 +67715,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/postqueue -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67755,7 +67755,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/postqueue -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67839,7 +67839,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/ssh-agent -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67879,7 +67879,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/ssh-agent -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -67960,7 +67960,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=1000 -F auid!=unset
         -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68000,7 +68000,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/libexec/openssh/ssh-keysign -F perm=x -F auid>=1000 -F auid!=unset
         -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68084,7 +68084,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68123,7 +68123,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/su -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68207,7 +68207,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68246,7 +68246,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/sudo -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68330,7 +68330,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/sudoedit -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68369,7 +68369,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/sudoedit -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68453,7 +68453,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68492,7 +68492,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/bin/umount -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68577,7 +68577,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/unix_chkpwd -F perm=x -F auid>=1000 -F auid!=unset
         -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68617,7 +68617,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/unix_chkpwd -F perm=x -F auid>=1000 -F auid!=unset
         -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68709,7 +68709,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/unix_update -F perm=x -F auid>=1000 -F auid!=unset
         -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68749,7 +68749,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/unix_update -F perm=x -F auid>=1000 -F auid!=unset
         -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68829,7 +68829,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/useradd -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68868,7 +68868,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/useradd -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68949,7 +68949,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/userhelper -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -68989,7 +68989,7 @@
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/userhelper -F perm=x -F auid>=1000 -F auid!=unset -F
         key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -69073,7 +69073,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
@@ -69112,7 +69112,7 @@
     ansible.builtin.lineinfile:
       path: '{{ audit_file }}'
       line: -a always,exit{{ syscalls | join(',') }} -F path=/usr/sbin/usermod -F perm=x -F auid>=1000 -F auid!=unset -F key=privileged
-      insertbefore: ^\s*-e\s+2\s*$
+      insertbefore: ^[ \t]*-e[ \t]*2[ \t]*$
       firstmatch: true
       create: true
       mode: g-rwx,o-rwx
