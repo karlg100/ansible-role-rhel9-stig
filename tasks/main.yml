@@ -41721,6 +41721,76 @@
   - medium_severity
   - no_reboot_needed
 
+- name: Set SSH Client Alive Count Max - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255095 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_keepalive | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90805-3
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255095
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_keepalive
+
+- name: Set SSH Client Alive Count Max - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255095 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_keepalive | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90805-3
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255095
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_keepalive
+
 - name: Set SSH Client Alive Count Max - Check if the parameter ClientAliveCountMax is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -41763,6 +41833,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "ClientAliveCountMax"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255095 | bool
@@ -41869,6 +41941,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "ClientAliveCountMax"| regex_escape }}\s+{{ var_sshd_set_keepalive }}$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255095 | bool
@@ -41915,8 +41989,9 @@
   - name: Check if the parameter ClientAliveCountMax is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "ClientAliveCountMax"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -42007,6 +42082,212 @@
   - restrict_strategy
   - sshd_set_keepalive
 
+- name: Set SSH Client Alive Count Max - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255095 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_keepalive | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90805-3
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255095
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_keepalive
+
+- name: Set SSH Client Alive Count Max - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255095 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_keepalive | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90805-3
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255095
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_keepalive
+
+- name: Set SSH Client Alive Count Max - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255095 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_keepalive | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90805-3
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255095
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_keepalive
+
+- name: Set SSH Client Alive Interval - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255100 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_idle_timeout | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90811-1
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255100
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_idle_timeout
+
+- name: Set SSH Client Alive Interval - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255100 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_idle_timeout | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90811-1
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255100
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_idle_timeout
+
 - name: Set SSH Client Alive Interval - Check if the parameter ClientAliveInterval is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -42051,6 +42332,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "ClientAliveInterval"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255100 | bool
@@ -42163,6 +42446,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "ClientAliveInterval"| regex_escape }}\s+{{ sshd_idle_timeout_value }}$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255100 | bool
@@ -42211,8 +42496,9 @@
   - name: Check if the parameter ClientAliveInterval is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "ClientAliveInterval"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -42307,6 +42593,216 @@
   - restrict_strategy
   - sshd_set_idle_timeout
 
+- name: Set SSH Client Alive Interval - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255100 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_idle_timeout | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90811-1
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255100
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_idle_timeout
+
+- name: Set SSH Client Alive Interval - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255100 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_idle_timeout | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90811-1
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255100
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_idle_timeout
+
+- name: Set SSH Client Alive Interval - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255100 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_idle_timeout | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90811-1
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255100
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-12
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-2(5)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-SC-10
+  - PCI-DSS-Req-8.1.8
+  - PCI-DSSv4-8.2
+  - PCI-DSSv4-8.2.8
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_idle_timeout
+
+- name: Disable Host-Based Authentication - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255080 | bool
+  - disable_host_auth | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90816-0
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255080
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-3
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-8.3
+  - PCI-DSSv4-8.3.1
+  - disable_host_auth
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Disable Host-Based Authentication - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255080 | bool
+  - disable_host_auth | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90816-0
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255080
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-3
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-8.3
+  - PCI-DSSv4-8.3.1
+  - disable_host_auth
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+
 - name: Disable Host-Based Authentication - Check if the parameter HostbasedAuthentication is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -42350,6 +42846,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "HostbasedAuthentication"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255080 | bool
@@ -42459,6 +42957,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "HostbasedAuthentication"| regex_escape }}\s+no$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255080 | bool
@@ -42506,8 +43006,9 @@
   - name: Check if the parameter HostbasedAuthentication is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "HostbasedAuthentication"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -42520,9 +43021,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "HostbasedAuthentication"| regex_escape }}\s+
       mode: '0600'
@@ -42563,9 +43064,9 @@
   - no_reboot_needed
   - restrict_strategy
 
-- name: Disable Host-Based Authentication - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Disable Host-Based Authentication - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -42579,6 +43080,141 @@
   - no_reboot_needed | bool
   - restrict_strategy | bool
   - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90816-0
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255080
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-3
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-8.3
+  - PCI-DSSv4-8.3.1
+  - disable_host_auth
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Disable Host-Based Authentication - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255080 | bool
+  - disable_host_auth | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90816-0
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255080
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-3
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-8.3
+  - PCI-DSSv4-8.3.1
+  - disable_host_auth
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Disable Host-Based Authentication - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255080 | bool
+  - disable_host_auth | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90816-0
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255080
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-3
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-8.3
+  - PCI-DSSv4-8.3.1
+  - disable_host_auth
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+
+- name: Disable Host-Based Authentication - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255080 | bool
+  - disable_host_auth | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
   tags:
   - CCE-90816-0
   - CJIS-5.5.6
@@ -42731,6 +43367,74 @@
   - medium_severity
   - no_reboot_needed
 
+- name: Disable SSH Access via Empty Passwords - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255040 | bool
+  - high_severity | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_empty_passwords | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90799-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255040
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - high_severity
+  - low_complexity
+  - low_disruption
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_empty_passwords
+
+- name: Disable SSH Access via Empty Passwords - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255040 | bool
+  - high_severity | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_empty_passwords | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90799-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255040
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - high_severity
+  - low_complexity
+  - low_disruption
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_empty_passwords
+
 - name: Disable SSH Access via Empty Passwords - Check if the parameter PermitEmptyPasswords is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -42772,6 +43476,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PermitEmptyPasswords"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255040 | bool
@@ -42875,6 +43581,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PermitEmptyPasswords"| regex_escape }}\s+no$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255040 | bool
@@ -42920,8 +43628,9 @@
   - name: Check if the parameter PermitEmptyPasswords is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "PermitEmptyPasswords"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -42934,9 +43643,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "PermitEmptyPasswords"| regex_escape }}\s+
       mode: '0600'
@@ -42975,9 +43684,9 @@
   - restrict_strategy
   - sshd_disable_empty_passwords
 
-- name: Disable SSH Access via Empty Passwords - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Disable SSH Access via Empty Passwords - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -43009,6 +43718,199 @@
   - no_reboot_needed
   - restrict_strategy
   - sshd_disable_empty_passwords
+
+- name: Disable SSH Access via Empty Passwords - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255040 | bool
+  - high_severity | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_empty_passwords | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90799-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255040
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - high_severity
+  - low_complexity
+  - low_disruption
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_empty_passwords
+
+- name: Disable SSH Access via Empty Passwords - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255040 | bool
+  - high_severity | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_empty_passwords | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90799-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255040
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - high_severity
+  - low_complexity
+  - low_disruption
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_empty_passwords
+
+- name: Disable SSH Access via Empty Passwords - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255040 | bool
+  - high_severity | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_empty_passwords | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90799-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255040
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - high_severity
+  - low_complexity
+  - low_disruption
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_empty_passwords
+
+- name: Disable GSSAPI Authentication - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255135 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_gssapi_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90808-7
+  - DISA-STIG-RHEL-09-255135
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_gssapi_auth
+
+- name: Disable GSSAPI Authentication - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255135 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_gssapi_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90808-7
+  - DISA-STIG-RHEL-09-255135
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_gssapi_auth
 
 - name: Disable GSSAPI Authentication - Check if the parameter GSSAPIAuthentication is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -43049,6 +43951,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "GSSAPIAuthentication"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255135 | bool
@@ -43146,6 +44050,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "GSSAPIAuthentication"| regex_escape }}\s+no$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255135 | bool
@@ -43189,8 +44095,9 @@
   - name: Check if the parameter GSSAPIAuthentication is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "GSSAPIAuthentication"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -43203,9 +44110,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "GSSAPIAuthentication"| regex_escape }}\s+
       mode: '0600'
@@ -43242,9 +44149,9 @@
   - restrict_strategy
   - sshd_disable_gssapi_auth
 
-- name: Disable GSSAPI Authentication - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Disable GSSAPI Authentication - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -43274,6 +44181,187 @@
   - no_reboot_needed
   - restrict_strategy
   - sshd_disable_gssapi_auth
+
+- name: Disable GSSAPI Authentication - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255135 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_gssapi_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90808-7
+  - DISA-STIG-RHEL-09-255135
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_gssapi_auth
+
+- name: Disable GSSAPI Authentication - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255135 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_gssapi_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90808-7
+  - DISA-STIG-RHEL-09-255135
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_gssapi_auth
+
+- name: Disable GSSAPI Authentication - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255135 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_gssapi_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90808-7
+  - DISA-STIG-RHEL-09-255135
+  - NIST-800-171-03.04.02
+  - NIST-800-171-03.15.01
+  - NIST-800-172-03.04.02E
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_gssapi_auth
+
+- name: Disable Kerberos Authentication - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255140 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_kerb_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90802-0
+  - DISA-STIG-RHEL-09-255140
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_kerb_auth
+
+- name: Disable Kerberos Authentication - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255140 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_kerb_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90802-0
+  - DISA-STIG-RHEL-09-255140
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_kerb_auth
 
 - name: Disable Kerberos Authentication - Check if the parameter KerberosAuthentication is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -43311,6 +44399,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "KerberosAuthentication"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255140 | bool
@@ -43399,6 +44489,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "KerberosAuthentication"| regex_escape }}\s+no$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255140 | bool
@@ -43439,8 +44531,9 @@
   - name: Check if the parameter KerberosAuthentication is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "KerberosAuthentication"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -43453,9 +44546,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "KerberosAuthentication"| regex_escape }}\s+
       mode: '0600'
@@ -43489,9 +44582,9 @@
   - restrict_strategy
   - sshd_disable_kerb_auth
 
-- name: Disable Kerberos Authentication - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Disable Kerberos Authentication - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -43518,6 +44611,186 @@
   - no_reboot_needed
   - restrict_strategy
   - sshd_disable_kerb_auth
+
+- name: Disable Kerberos Authentication - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255140 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_kerb_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90802-0
+  - DISA-STIG-RHEL-09-255140
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_kerb_auth
+
+- name: Disable Kerberos Authentication - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255140 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_kerb_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90802-0
+  - DISA-STIG-RHEL-09-255140
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_kerb_auth
+
+- name: Disable Kerberos Authentication - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255140 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_kerb_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90802-0
+  - DISA-STIG-RHEL-09-255140
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_kerb_auth
+
+- name: Disable SSH Support for .rhosts Files - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255145 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_rhosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90797-2
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255145
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_rhosts
+
+- name: Disable SSH Support for .rhosts Files - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255145 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_rhosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90797-2
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255145
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_rhosts
 
 - name: Disable SSH Support for .rhosts Files - Check if the parameter IgnoreRhosts is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -43559,6 +44832,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "IgnoreRhosts"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255145 | bool
@@ -43659,6 +44934,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "IgnoreRhosts"| regex_escape }}\s+yes$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255145 | bool
@@ -43703,8 +44980,9 @@
   - name: Check if the parameter IgnoreRhosts is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "IgnoreRhosts"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -43717,9 +44995,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "IgnoreRhosts"| regex_escape }}\s+
       mode: '0600'
@@ -43757,9 +45035,9 @@
   - restrict_strategy
   - sshd_disable_rhosts
 
-- name: Disable SSH Support for .rhosts Files - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Disable SSH Support for .rhosts Files - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -43790,6 +45068,210 @@
   - no_reboot_needed
   - restrict_strategy
   - sshd_disable_rhosts
+
+- name: Disable SSH Support for .rhosts Files - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255145 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_rhosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90797-2
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255145
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_rhosts
+
+- name: Disable SSH Support for .rhosts Files - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255145 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_rhosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90797-2
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255145
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_rhosts
+
+- name: Disable SSH Support for .rhosts Files - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255145 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_rhosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90797-2
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255145
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_rhosts
+
+- name: Disable SSH Root Login - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255045 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_root_login | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90800-4
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255045
+  - NIST-800-171-03.01.05
+  - NIST-800-171-03.01.06
+  - NIST-800-171-03.01.07
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6(2)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-IA-2
+  - NIST-800-53-IA-2(5)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_root_login
+
+- name: Disable SSH Root Login - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255045 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_root_login | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90800-4
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255045
+  - NIST-800-171-03.01.05
+  - NIST-800-171-03.01.06
+  - NIST-800-171-03.01.07
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6(2)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-IA-2
+  - NIST-800-53-IA-2(5)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_root_login
 
 - name: Disable SSH Root Login - Check if the parameter PermitRootLogin is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -43837,6 +45319,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PermitRootLogin"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255045 | bool
@@ -43955,6 +45439,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PermitRootLogin"| regex_escape }}\s+no$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255045 | bool
@@ -44005,8 +45491,9 @@
   - name: Check if the parameter PermitRootLogin is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "PermitRootLogin"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -44105,6 +45592,208 @@
   - restrict_strategy
   - sshd_disable_root_login
 
+- name: Disable SSH Root Login - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255045 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_root_login | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90800-4
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255045
+  - NIST-800-171-03.01.05
+  - NIST-800-171-03.01.06
+  - NIST-800-171-03.01.07
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6(2)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-IA-2
+  - NIST-800-53-IA-2(5)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_root_login
+
+- name: Disable SSH Root Login - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255045 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_root_login | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90800-4
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255045
+  - NIST-800-171-03.01.05
+  - NIST-800-171-03.01.06
+  - NIST-800-171-03.01.07
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6(2)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-IA-2
+  - NIST-800-53-IA-2(5)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_root_login
+
+- name: Disable SSH Root Login - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255045 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_root_login | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90800-4
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255045
+  - NIST-800-171-03.01.05
+  - NIST-800-171-03.01.06
+  - NIST-800-171-03.01.07
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6(2)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - NIST-800-53-IA-2
+  - NIST-800-53-IA-2(5)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_root_login
+
+- name: Disable SSH Support for User Known Hosts - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255150 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_user_known_hosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90796-4
+  - DISA-STIG-RHEL-09-255150
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_user_known_hosts
+
+- name: Disable SSH Support for User Known Hosts - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255150 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_user_known_hosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90796-4
+  - DISA-STIG-RHEL-09-255150
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_user_known_hosts
+
 - name: Disable SSH Support for User Known Hosts - Check if the parameter IgnoreUserKnownHosts is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -44141,6 +45830,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "IgnoreUserKnownHosts"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255150 | bool
@@ -44231,6 +45922,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "IgnoreUserKnownHosts"| regex_escape }}\s+yes$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255150 | bool
@@ -44271,8 +45964,9 @@
   - name: Check if the parameter IgnoreUserKnownHosts is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "IgnoreUserKnownHosts"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -44351,6 +46045,176 @@
   - restrict_strategy
   - sshd_disable_user_known_hosts
 
+- name: Disable SSH Support for User Known Hosts - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255150 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_user_known_hosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90796-4
+  - DISA-STIG-RHEL-09-255150
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_user_known_hosts
+
+- name: Disable SSH Support for User Known Hosts - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255150 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_user_known_hosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90796-4
+  - DISA-STIG-RHEL-09-255150
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_user_known_hosts
+
+- name: Disable SSH Support for User Known Hosts - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255150 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_user_known_hosts | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90796-4
+  - DISA-STIG-RHEL-09-255150
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_user_known_hosts
+
+- name: Disable X11 Forwarding - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255155 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_x11_forwarding | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90798-0
+  - DISA-STIG-RHEL-09-255155
+  - NIST-800-53-CM-6(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_x11_forwarding
+
+- name: Disable X11 Forwarding - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255155 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_x11_forwarding | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90798-0
+  - DISA-STIG-RHEL-09-255155
+  - NIST-800-53-CM-6(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_x11_forwarding
+
 - name: Disable X11 Forwarding - Check if the parameter X11Forwarding is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -44386,6 +46250,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "X11Forwarding"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255155 | bool
@@ -44471,6 +46337,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "X11Forwarding"| regex_escape }}\s+no$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255155 | bool
@@ -44510,8 +46378,9 @@
   - name: Check if the parameter X11Forwarding is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "X11Forwarding"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -44524,9 +46393,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "X11Forwarding"| regex_escape }}\s+
       mode: '0600'
@@ -44559,9 +46428,9 @@
   - restrict_strategy
   - sshd_disable_x11_forwarding
 
-- name: Disable X11 Forwarding - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Disable X11 Forwarding - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -44587,6 +46456,185 @@
   - no_reboot_needed
   - restrict_strategy
   - sshd_disable_x11_forwarding
+
+- name: Disable X11 Forwarding - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255155 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_x11_forwarding | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90798-0
+  - DISA-STIG-RHEL-09-255155
+  - NIST-800-53-CM-6(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_x11_forwarding
+
+- name: Disable X11 Forwarding - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255155 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_x11_forwarding | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90798-0
+  - DISA-STIG-RHEL-09-255155
+  - NIST-800-53-CM-6(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_x11_forwarding
+
+- name: Disable X11 Forwarding - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255155 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_disable_x11_forwarding | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90798-0
+  - DISA-STIG-RHEL-09-255155
+  - NIST-800-53-CM-6(b)
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_disable_x11_forwarding
+
+- name: Do Not Allow SSH Environment Options - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255085 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_do_not_permit_user_env | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90803-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255085
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_do_not_permit_user_env
+
+- name: Do Not Allow SSH Environment Options - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255085 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_do_not_permit_user_env | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90803-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255085
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_do_not_permit_user_env
 
 - name: Do Not Allow SSH Environment Options - Check if the parameter PermitUserEnvironment is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -44629,6 +46677,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PermitUserEnvironment"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255085 | bool
@@ -44732,6 +46782,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PermitUserEnvironment"| regex_escape }}\s+no$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255085 | bool
@@ -44777,8 +46829,9 @@
   - name: Check if the parameter PermitUserEnvironment is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "PermitUserEnvironment"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -44791,9 +46844,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "PermitUserEnvironment"| regex_escape }}\s+
       mode: '0600'
@@ -44832,9 +46885,9 @@
   - restrict_strategy
   - sshd_do_not_permit_user_env
 
-- name: Do Not Allow SSH Environment Options - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Do Not Allow SSH Environment Options - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -44866,6 +46919,191 @@
   - no_reboot_needed
   - restrict_strategy
   - sshd_do_not_permit_user_env
+
+- name: Do Not Allow SSH Environment Options - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255085 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_do_not_permit_user_env | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90803-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255085
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_do_not_permit_user_env
+
+- name: Do Not Allow SSH Environment Options - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255085 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_do_not_permit_user_env | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90803-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255085
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_do_not_permit_user_env
+
+- name: Do Not Allow SSH Environment Options - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255085 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_do_not_permit_user_env | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90803-8
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255085
+  - NIST-800-171-03.15.01
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - NIST-800-53-CM-7(a)
+  - NIST-800-53-CM-7(b)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_do_not_permit_user_env
+
+- name: Enable PAM - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255050 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pam | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86722-6
+  - DISA-STIG-RHEL-09-255050
+  - NIST-800-171-03.15.01
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pam
+
+- name: Enable PAM - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255050 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pam | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86722-6
+  - DISA-STIG-RHEL-09-255050
+  - NIST-800-171-03.15.01
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pam
 
 - name: Enable PAM - Check if the parameter UsePAM is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -44902,6 +47140,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "UsePAM"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255050 | bool
@@ -44987,6 +47227,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "UsePAM"| regex_escape }}\s+yes$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255050 | bool
@@ -45026,8 +47268,9 @@
   - name: Check if the parameter UsePAM is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "UsePAM"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -45104,6 +47347,167 @@
   - restrict_strategy
   - sshd_enable_pam
 
+- name: Enable PAM - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255050 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pam | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86722-6
+  - DISA-STIG-RHEL-09-255050
+  - NIST-800-171-03.15.01
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pam
+
+- name: Enable PAM - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255050 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pam | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86722-6
+  - DISA-STIG-RHEL-09-255050
+  - NIST-800-171-03.15.01
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pam
+
+- name: Enable PAM - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255050 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pam | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-86722-6
+  - DISA-STIG-RHEL-09-255050
+  - NIST-800-171-03.15.01
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pam
+
+- name: Enable Public Key Authentication - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255035 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pubkey_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86138-5
+  - DISA-STIG-RHEL-09-255035
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pubkey_auth
+
+- name: Enable Public Key Authentication - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255035 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pubkey_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86138-5
+  - DISA-STIG-RHEL-09-255035
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pubkey_auth
+
 - name: Enable Public Key Authentication - Check if the parameter PubkeyAuthentication is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -45136,6 +47540,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PubkeyAuthentication"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255035 | bool
@@ -45212,6 +47618,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PubkeyAuthentication"| regex_escape }}\s+yes$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255035 | bool
@@ -45248,8 +47656,9 @@
   - name: Check if the parameter PubkeyAuthentication is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "PubkeyAuthentication"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -45320,6 +47729,164 @@
   - restrict_strategy
   - sshd_enable_pubkey_auth
 
+- name: Enable Public Key Authentication - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255035 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pubkey_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86138-5
+  - DISA-STIG-RHEL-09-255035
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pubkey_auth
+
+- name: Enable Public Key Authentication - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255035 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pubkey_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86138-5
+  - DISA-STIG-RHEL-09-255035
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pubkey_auth
+
+- name: Enable Public Key Authentication - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255035 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_pubkey_auth | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-86138-5
+  - DISA-STIG-RHEL-09-255035
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_pubkey_auth
+
+- name: Enable Use of Strict Mode Checking - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255160 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_strictmodes | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90809-5
+  - DISA-STIG-RHEL-09-255160
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6
+  - NIST-800-53-CM-6(a)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_strictmodes
+
+- name: Enable Use of Strict Mode Checking - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255160 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_strictmodes | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90809-5
+  - DISA-STIG-RHEL-09-255160
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6
+  - NIST-800-53-CM-6(a)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_strictmodes
+
 - name: Enable Use of Strict Mode Checking - Check if the parameter StrictModes is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -45355,6 +47922,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "StrictModes"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255160 | bool
@@ -45440,6 +48009,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "StrictModes"| regex_escape }}\s+yes$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255160 | bool
@@ -45479,8 +48050,9 @@
   - name: Check if the parameter StrictModes is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "StrictModes"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -45493,9 +48065,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "StrictModes"| regex_escape }}\s+
       mode: '0600'
@@ -45528,9 +48100,9 @@
   - restrict_strategy
   - sshd_enable_strictmodes
 
-- name: Enable Use of Strict Mode Checking - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Enable Use of Strict Mode Checking - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -45556,6 +48128,179 @@
   - no_reboot_needed
   - restrict_strategy
   - sshd_enable_strictmodes
+
+- name: Enable Use of Strict Mode Checking - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255160 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_strictmodes | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90809-5
+  - DISA-STIG-RHEL-09-255160
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6
+  - NIST-800-53-CM-6(a)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_strictmodes
+
+- name: Enable Use of Strict Mode Checking - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255160 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_strictmodes | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90809-5
+  - DISA-STIG-RHEL-09-255160
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6
+  - NIST-800-53-CM-6(a)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_strictmodes
+
+- name: Enable Use of Strict Mode Checking - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255160 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_strictmodes | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90809-5
+  - DISA-STIG-RHEL-09-255160
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-6
+  - NIST-800-53-CM-6(a)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_strictmodes
+
+- name: Enable SSH Warning Banner - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255025 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_warning_banner | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90807-9
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255025
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-8(a)
+  - NIST-800-53-AC-8(c)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_warning_banner
+
+- name: Enable SSH Warning Banner - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255025 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_warning_banner | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90807-9
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255025
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-8(a)
+  - NIST-800-53-AC-8(c)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_warning_banner
 
 - name: Enable SSH Warning Banner - Check if the parameter Banner is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -45595,6 +48340,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "Banner"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255025 | bool
@@ -45689,6 +48436,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "Banner"| regex_escape }}\s+/etc/issue$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255025 | bool
@@ -45731,8 +48480,9 @@
   - name: Check if the parameter Banner is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "Banner"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -45815,6 +48565,180 @@
   - restrict_strategy
   - sshd_enable_warning_banner
 
+- name: Enable SSH Warning Banner - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255025 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_warning_banner | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90807-9
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255025
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-8(a)
+  - NIST-800-53-AC-8(c)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_warning_banner
+
+- name: Enable SSH Warning Banner - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255025 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_warning_banner | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90807-9
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255025
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-8(a)
+  - NIST-800-53-AC-8(c)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_warning_banner
+
+- name: Enable SSH Warning Banner - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255025 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_enable_warning_banner | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90807-9
+  - CJIS-5.5.6
+  - DISA-STIG-RHEL-09-255025
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-AC-8(a)
+  - NIST-800-53-AC-8(c)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_enable_warning_banner
+
+- name: Enable SSH Print Last Log - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255165 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_print_last_log | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90804-6
+  - DISA-STIG-RHEL-09-255165
+  - NIST-800-53-AC-9
+  - NIST-800-53-AC-9(1)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_print_last_log
+
+- name: Enable SSH Print Last Log - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255165 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_print_last_log | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90804-6
+  - DISA-STIG-RHEL-09-255165
+  - NIST-800-53-AC-9
+  - NIST-800-53-AC-9(1)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_print_last_log
+
 - name: Enable SSH Print Last Log - Check if the parameter PrintLastLog is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -45849,6 +48773,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PrintLastLog"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255165 | bool
@@ -45931,6 +48857,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "PrintLastLog"| regex_escape }}\s+yes$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255165 | bool
@@ -45969,8 +48897,9 @@
   - name: Check if the parameter PrintLastLog is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "PrintLastLog"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -45983,9 +48912,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "PrintLastLog"| regex_escape }}\s+
       mode: '0600'
@@ -46017,9 +48946,9 @@
   - restrict_strategy
   - sshd_print_last_log
 
-- name: Enable SSH Print Last Log - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Enable SSH Print Last Log - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -46044,6 +48973,164 @@
   - no_reboot_needed
   - restrict_strategy
   - sshd_print_last_log
+
+- name: Enable SSH Print Last Log - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255165 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_print_last_log | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90804-6
+  - DISA-STIG-RHEL-09-255165
+  - NIST-800-53-AC-9
+  - NIST-800-53-AC-9(1)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_print_last_log
+
+- name: Enable SSH Print Last Log - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255165 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_print_last_log | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90804-6
+  - DISA-STIG-RHEL-09-255165
+  - NIST-800-53-AC-9
+  - NIST-800-53-AC-9(1)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_print_last_log
+
+- name: Enable SSH Print Last Log - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255165 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_print_last_log | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90804-6
+  - DISA-STIG-RHEL-09-255165
+  - NIST-800-53-AC-9
+  - NIST-800-53-AC-9(1)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_print_last_log
+
+- name: Force frequent session key renegotiation - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255090 | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - sshd_rekey_limit | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90815-2
+  - DISA-STIG-RHEL-09-255090
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - sshd_rekey_limit
+
+- name: Force frequent session key renegotiation - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255090 | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - sshd_rekey_limit | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90815-2
+  - DISA-STIG-RHEL-09-255090
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - sshd_rekey_limit
 
 - name: Force frequent session key renegotiation - Check if the parameter RekeyLimit is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -46077,6 +49164,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "RekeyLimit"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255090 | bool
@@ -46153,6 +49242,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "RekeyLimit"| regex_escape }}\s+{{ var_rekey_limit_size }} {{ var_rekey_limit_time }}$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255090 | bool
@@ -46189,8 +49280,9 @@
   - name: Check if the parameter RekeyLimit is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "RekeyLimit"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -46261,6 +49353,172 @@
   - no_reboot_needed
   - sshd_rekey_limit
 
+- name: Force frequent session key renegotiation - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255090 | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - sshd_rekey_limit | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90815-2
+  - DISA-STIG-RHEL-09-255090
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - sshd_rekey_limit
+
+- name: Force frequent session key renegotiation - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255090 | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - sshd_rekey_limit | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-90815-2
+  - DISA-STIG-RHEL-09-255090
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - sshd_rekey_limit
+
+- name: Force frequent session key renegotiation - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255090 | bool
+  - configure_strategy | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - sshd_rekey_limit | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-90815-2
+  - DISA-STIG-RHEL-09-255090
+  - configure_strategy
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - sshd_rekey_limit
+
+- name: Set SSH Daemon LogLevel to VERBOSE - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255030 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_loglevel_verbose | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86923-0
+  - DISA-STIG-RHEL-09-255030
+  - NIST-800-171-03.03.02
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_loglevel_verbose
+
+- name: Set SSH Daemon LogLevel to VERBOSE - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255030 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_loglevel_verbose | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86923-0
+  - DISA-STIG-RHEL-09-255030
+  - NIST-800-171-03.03.02
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_loglevel_verbose
+
 - name: Set SSH Daemon LogLevel to VERBOSE - Check if the parameter LogLevel is configured in /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
     path: /etc/ssh/sshd_config
@@ -46300,6 +49558,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "LogLevel"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255030 | bool
@@ -46397,6 +49657,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "LogLevel"| regex_escape }}\s+VERBOSE$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255030 | bool
@@ -46440,8 +49702,9 @@
   - name: Check if the parameter LogLevel is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "LogLevel"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -46526,6 +49789,181 @@
   - restrict_strategy
   - sshd_set_loglevel_verbose
 
+- name: Set SSH Daemon LogLevel to VERBOSE - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255030 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_loglevel_verbose | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86923-0
+  - DISA-STIG-RHEL-09-255030
+  - NIST-800-171-03.03.02
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_loglevel_verbose
+
+- name: Set SSH Daemon LogLevel to VERBOSE - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255030 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_loglevel_verbose | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-86923-0
+  - DISA-STIG-RHEL-09-255030
+  - NIST-800-171-03.03.02
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_loglevel_verbose
+
+- name: Set SSH Daemon LogLevel to VERBOSE - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255030 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_set_loglevel_verbose | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
+  tags:
+  - CCE-86923-0
+  - DISA-STIG-RHEL-09-255030
+  - NIST-800-171-03.03.02
+  - NIST-800-53-AC-17(1)
+  - NIST-800-53-AC-17(a)
+  - NIST-800-53-CM-6(a)
+  - PCI-DSS-Req-2.2.4
+  - PCI-DSSv4-2.2
+  - PCI-DSSv4-2.2.6
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_set_loglevel_verbose
+
+- name: Prevent remote hosts from connecting to the proxy display - Record SSH configuration before remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_before
+  when:
+  - DISA_STIG_RHEL_09_255175 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_x11_use_localhost | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-89105-1
+  - DISA-STIG-RHEL-09-255175
+  - NIST-800-53-CM-6(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_x11_use_localhost
+
+- name: Prevent remote hosts from connecting to the proxy display - Record SSH drop-ins before remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_before
+  when:
+  - DISA_STIG_RHEL_09_255175 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_x11_use_localhost | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-89105-1
+  - DISA-STIG-RHEL-09-255175
+  - NIST-800-53-CM-6(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_x11_use_localhost
+
 - name: Prevent remote hosts from connecting to the proxy display - Check if the parameter X11UseLocalhost is configured in
     /etc/ssh/sshd_config
   ansible.builtin.lineinfile:
@@ -46561,6 +49999,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "X11UseLocalhost"| regex_escape }}\s+
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_has_parameter
   when:
   - DISA_STIG_RHEL_09_255175 | bool
@@ -46642,6 +50082,8 @@
     paths:
     - /etc/ssh/sshd_config.d
     contains: (?i)^\s*{{ "X11UseLocalhost"| regex_escape }}\s+yes$
+    recurse: 'no'
+    patterns: '*.conf'
   register: _config_dir_correctly
   when:
   - DISA_STIG_RHEL_09_255175 | bool
@@ -46679,8 +50121,9 @@
   - name: Check if the parameter X11UseLocalhost is present in /etc/ssh/sshd_config.d
     ansible.builtin.find:
       paths: /etc/ssh/sshd_config.d
-      recurse: 'yes'
+      recurse: 'no'
       follow: 'no'
+      patterns: '*.conf'
       contains: (?i)^\s*{{ "X11UseLocalhost"| regex_escape }}\s+
     register: _etc_ssh_sshd_config_d_has_parameter
     when: _etc_ssh_sshd_config_d_exists.stat.isdir is defined and _etc_ssh_sshd_config_d_exists.stat.isdir
@@ -46693,9 +50136,9 @@
       state: absent
     with_items: '{{ _etc_ssh_sshd_config_d_has_parameter.files | default([]) }}'
     when: _etc_ssh_sshd_config_d_has_parameter.matched > 0
-  - name: Insert correct line to /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+  - name: Insert correct line to /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     ansible.builtin.lineinfile:
-      path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+      path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
       create: true
       regexp: (?i)(?i)^\s*{{ "X11UseLocalhost"| regex_escape }}\s+
       mode: '0600'
@@ -46726,9 +50169,9 @@
   - restrict_strategy
   - sshd_x11_use_localhost
 
-- name: Prevent remote hosts from connecting to the proxy display - set file mode for /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+- name: Prevent remote hosts from connecting to the proxy display - set file mode for /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
   ansible.builtin.file:
-    path: /etc/ssh/sshd_config.d/01-complianceascode-reinforce-os-defaults.conf
+    path: /etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
     mode: '0600'
     state: touch
     modification_time: preserve
@@ -46742,6 +50185,111 @@
   - restrict_strategy | bool
   - sshd_x11_use_localhost | bool
   - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-89105-1
+  - DISA-STIG-RHEL-09-255175
+  - NIST-800-53-CM-6(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_x11_use_localhost
+
+- name: Prevent remote hosts from connecting to the proxy display - Record SSH configuration after remediation
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config
+    get_checksum: true
+  register: _sshd_main_after
+  when:
+  - DISA_STIG_RHEL_09_255175 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_x11_use_localhost | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-89105-1
+  - DISA-STIG-RHEL-09-255175
+  - NIST-800-53-CM-6(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_x11_use_localhost
+
+- name: Prevent remote hosts from connecting to the proxy display - Record SSH drop-ins after remediation
+  ansible.builtin.find:
+    paths: /etc/ssh/sshd_config.d
+    patterns: '*.conf'
+    recurse: false
+    get_checksum: true
+  register: _sshd_dropins_after
+  when:
+  - DISA_STIG_RHEL_09_255175 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_x11_use_localhost | bool
+  - '"kernel-core" in ansible_facts.packages'
+  tags:
+  - CCE-89105-1
+  - DISA-STIG-RHEL-09-255175
+  - NIST-800-53-CM-6(b)
+  - low_complexity
+  - low_disruption
+  - medium_severity
+  - no_reboot_needed
+  - restrict_strategy
+  - sshd_x11_use_localhost
+
+- name: Prevent remote hosts from connecting to the proxy display - Activate changed SSH configuration
+  block:
+  - name: Inspect SSH daemon service state
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - is-active
+      - sshd.service
+    register: _sshd_service_state
+    changed_when: false
+    failed_when: _sshd_service_state.rc not in [0, 3, 4]
+  - name: Validate complete SSH daemon configuration before reload
+    ansible.builtin.command:
+      argv:
+      - /usr/sbin/sshd
+      - -t
+      - -f
+      - /etc/ssh/sshd_config
+    changed_when: false
+    when: _sshd_service_state.rc == 0
+  - name: Reload the running SSH daemon
+    ansible.builtin.command:
+      argv:
+      - systemctl
+      - reload
+      - sshd.service
+    changed_when: true
+    when: _sshd_service_state.rc == 0
+  when:
+  - DISA_STIG_RHEL_09_255175 | bool
+  - low_complexity | bool
+  - low_disruption | bool
+  - medium_severity | bool
+  - no_reboot_needed | bool
+  - restrict_strategy | bool
+  - sshd_x11_use_localhost | bool
+  - '"kernel-core" in ansible_facts.packages'
+  - not ansible_check_mode
+  - "_sshd_main_before.stat.checksum | default('') != _sshd_main_after.stat.checksum | default('')\nor (_sshd_dropins_before.files\
+    \ | sort(attribute='path') | map(attribute='path') | list)\n   != (_sshd_dropins_after.files | sort(attribute='path')\
+    \ | map(attribute='path') | list)\nor (_sshd_dropins_before.files | sort(attribute='path') | map(attribute='checksum')\
+    \ | list)\n   != (_sshd_dropins_after.files | sort(attribute='path') | map(attribute='checksum') | list)"
   tags:
   - CCE-89105-1
   - DISA-STIG-RHEL-09-255175
